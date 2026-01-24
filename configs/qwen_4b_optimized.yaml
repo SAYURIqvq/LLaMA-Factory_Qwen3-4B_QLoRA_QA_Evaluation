@@ -1,0 +1,61 @@
+### Model Configuration
+model_name_or_path: models/baseline/Qwen3-4B
+trust_remote_code: true
+
+### QLoRA Method
+stage: sft
+do_train: true
+finetuning_type: lora
+
+# LoRA Parameters
+lora_rank: 16                    # Low-rank adaptation dimension
+lora_alpha: 32                   # LoRA scaling factor (2x rank)
+lora_target: all                 # Apply LoRA to all linear layers
+lora_dropout: 0.05               # Dropout rate for regularization
+
+### Quantization (4-bit QLoRA)
+quantization_bit: 4              # 4-bit quantization for memory efficiency
+quantization_type: nf4           # NormalFloat4 quantization
+
+### Dataset Configuration
+dataset_dir: data
+dataset: med_sft                 # Huatuo26M-Lite Chinese medical QA dataset
+template: qwen                   # Qwen chat template
+cutoff_len: 2048               # Maximum sequence length
+max_samples: 30000              # Training sample size for efficiency
+overwrite_cache: true
+preprocessing_num_workers: 8
+dataloader_num_workers: 0
+
+### Output Configuration
+output_dir: results/training/qwen3-4b-med-qlora
+logging_steps: 10
+save_strategy: steps             # Save checkpoint every N steps (aligned with eval)
+save_steps: 200                  # Save every 200 steps (same as eval_steps)
+save_total_limit: 1              # Keep best 3 checkpoints
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: false
+report_to: tensorboard
+logging_dir: results/training/qwen3-4b-med-qlora/logs
+
+### Training Hyperparameters
+per_device_train_batch_size: 2   # Batch size per GPU
+gradient_accumulation_steps: 8   # Effective batch size: 16
+learning_rate: 2.0e-5            # Conservative learning rate
+num_train_epochs: 3.0            # Two epochs for efficiency
+lr_scheduler_type: cosine        # Cosine learning rate schedule
+warmup_ratio: 0.1                # 10% warmup steps
+bf16: true                       # BFloat16 mixed precision training
+ddp_timeout: 180000000
+max_grad_norm: 1.0               # Gradient clipping
+logging_first_step: true
+
+### Evaluation Configuration
+val_size: 0.05                   # 5% validation split
+per_device_eval_batch_size: 3
+eval_strategy: steps             # Evaluate every N steps (more frequent than epoch)
+eval_steps: 200                  # Evaluate every 200 steps
+load_best_model_at_end: true
+metric_for_best_model: loss
+greater_is_better: false
