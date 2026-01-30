@@ -1,0 +1,11 @@
+{
+  "med_sft": {
+    "file_name": "train/med_sft/huatuo26m-lite.jsonl",
+    "formatting": "alpaca",
+    "columns": {
+      "prompt": "instruction",
+      "query": "input",
+      "response": "output"
+    }
+  }
+}
