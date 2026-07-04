@@ -35,6 +35,16 @@ python main.py inference
 
 详细步骤请参考 [QUICKSTART.md](QUICKSTART.md)
 
+### 轻量验证（无需模型权重）
+
+```bash
+python validate_config.py
+pip install -r requirements-dev.txt
+python -m pytest tests -q
+```
+
+该验证会检查 LLaMA-Factory 训练 YAML、LoRA/QLoRA 参数范围和 `dataset_info.json` 的字段映射，避免配置错误到训练阶段才暴露。
+
 ## 项目结构
 
 ```
@@ -42,6 +52,8 @@ medical-llm-finetuning/
 ├── README.md                          # 项目文档（本文件）
 ├── QUICKSTART.md                      # 快速开始指南
 ├── requirements.txt                   # Python依赖
+├── requirements-dev.txt               # 轻量测试依赖
+├── validate_config.py                 # 训练配置和数据集元信息校验
 ├── main.py                            # 主程序统一入口
 │
 ├── configs/
